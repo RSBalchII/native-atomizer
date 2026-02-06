@@ -19,5 +19,9 @@
   ],
   "author": "Robert Balch II",
   "license": "Elastic-2.0",
-  "gypfile": true
+  "gypfile": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RSBalchII/native-atomizer.git"
+  }
 }
