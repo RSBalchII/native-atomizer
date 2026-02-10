@@ -1,4 +1,7 @@
-const { atomize } = require('./build/Release/native_atomizer');
+const buildType = require('node-gyp-build');
+const bindings = buildType(__dirname);
+
+const { atomize } = bindings;
 
 /**
  * Splits text into semantic chunks for LLM/RAG processing
@@ -10,19 +13,19 @@ const { atomize } = require('./build/Release/native_atomizer');
  */
 function atomizeText(text, options = {}) {
   const { strategy = 'prose', maxChunkSize = 512 } = options;
-  
+
   if (typeof text !== 'string') {
     throw new TypeError('Text must be a string');
   }
-  
+
   if (!['prose', 'code'].includes(strategy)) {
     throw new Error('Strategy must be either "prose" or "code"');
   }
-  
+
   if (typeof maxChunkSize !== 'number' || maxChunkSize <= 0) {
     throw new Error('maxChunkSize must be a positive number');
   }
-  
+
   return atomize(text, strategy, maxChunkSize);
 }
 
